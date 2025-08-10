@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DR 2 U - Lab Tests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e8f5e9;
+    }
+
+    header {
+      background-color: #1b5e20;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #2e7d32;
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav input {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+    }
+
+    nav button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .test-card {
+      background-color: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .test-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .book-btn {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Modal */
+    #bookingModal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    #bookingModalContent {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    #bookingModalContent span {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    #bookingModalContent form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #bookingModalContent form input,
+    #bookingModalContent form button {
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    #bookingModalContent button {
+      background-color: #43a047;
+      color: white;
+      font-weight: bold;
+      border: none;
+    }
+
+    #bookingList {
+      margin-top: 20px;
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .booking-entry {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .booking-entry:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>DR 2 U - Lab Tests Dashboard</h1>
+  </header>
+
+  <nav>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <input type="text" placeholder="Search tests..." id="searchInput">
+      <button onclick="resetSearch()" style="background-color: #f9a825;">Reset</button>
+      <button onclick="sortByPrice()" style="background-color: #00acc1;">Sort by Price</button>
+      <button onclick="filterByPrice()" style="background-color: #8e24aa;">Filter ₹ ≤ 300</button>
+    </div>
+    <button onclick="logout()" style="background-color: #d32f2f;">Logout</button>
+  </nav>
+
+  <div class="container">
+    <div class="grid" id="testGrid">
+      <div class="test-card" data-name="cbc test">
+        <img src="./images/cbc.jpg" alt="CBC Test" class="test-img">
+        <h3>CBC Test</h3>
+        <p>Complete Blood Count to detect infections, anemia, etc.</p>
+        <p><strong>₹350</strong></p>
+        <button class="book-btn" onclick="openModal('CBC Test')">Book Test</button>
+      </div>
+
+      <div class="test-card" data-name="thyroid panel">
+        <img src="./images/covid.jpg" alt="Thyroid Test" class="test-img">
+        <h3>Thyroid Panel</h3>
+        <p>TSH, T3, T4 for thyroid health assessment.</p>
+        <p><strong>₹500</strong></p>
+        <button class="book-btn" onclick="openModal('Thyroid Panel')">Book Test</button>
+      </div>
+
+      <div class="test-card" data-name="liver function test">
+        <img src="./images/liver.jpg" alt="Liver Test" class="test-img">
+        <h3>Liver Function Test</h3>
+        <p>Measure enzymes and protein to assess liver health.</p>
+        <p><strong>₹280</strong></p>
+        <button class="book-btn" onclick="openModal('Liver Function Test')">Book Test</button>
+      </div>
+
+      <div class="test-card" data-name="kidney function test">
+        <img src="./images/kidney.jpg" alt="Kidney Test" class="test-img">
+        <h3>Kidney Function Test</h3>
+        <p>Checks creatinine, urea, and other markers for kidney.</p>
+        <p><strong>₹280</strong></p>
+        <button class="book-btn" onclick="openModal('Kidney Function Test')">Book Test</button>
+      </div>
+
+      <div class="test-card" data-name="vitamin d test">
+        <img src="./images/vitamin.jpg" alt="Vitamin Test" class="test-img">
+        <h3>Vitamin D Test</h3>
+        <p>Check Vitamin D levels in your body.</p>
+        <p><strong>₹400</strong></p>
+        <button class="book-btn" onclick="openModal('Vitamin D Test')">Book Test</button>
+      </div>
+
+      <div class="test-card" data-name="diabetes test">
+        <img src="./images/diab.jpg" alt="Diabetes Test" class="test-img">
+        <h3>Diabetes Test</h3>
+        <p>Includes fasting and post-meal glucose levels.</p>
+        <p><strong>₹400</strong></p>
+        <button class="book-btn" onclick="openModal('Diabetes Test')">Book Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal">
+    <div id="bookingModalContent">
+      <span onclick="closeModal()">&times;</span>
+      <h2>Book Test</h2>
+      <form onsubmit="submitBooking(event)">
+        <label>Test Name:</label>
+        <input type="text" id="testName" name="testName" readonly required />
+        <label>Your Name:</label>
+        <input type="text" name="name" required />
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" pattern="[0-9]{10}" required />
+        <label>Date:</label>
+        <input type="date" name="date" required />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Details -->
+  <div class="container">
+    <h2>Your Bookings</h2>
+    <div id="bookingList"></div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const bookings = [];
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const query = this.value.toLowerCase();
+      const cards = document.querySelectorAll(".test-card");
+      cards.forEach(card => {
+        const name = card.getAttribute("data-name");
+        card.style.display = name.includes(query) ? "block" : "none";
+      });
+    });
+
+    function resetSearch() {
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".test-card").forEach(card => {
+        card.style.display = "block";
+      });
+    }
+
+    function sortByPrice() {
+      const grid = document.getElementById("testGrid");
+      const cards = Array.from(grid.getElementsByClassName("test-card"));
+      cards.sort((a, b) => {
+        const priceA = parseInt(a.querySelector("p strong").innerText.replace("₹", ""));
+        const priceB = parseInt(b.querySelector("p strong").innerText.replace("₹", ""));
+        return priceA - priceB;
+      });
+      cards.forEach(card => grid.appendChild(card));
+    }
+
+    function filterByPrice() {
+      const cards = document.querySelectorAll(".test-card");
+      cards.forEach(card => {
+        const price = parseInt(card.querySelector("p strong").innerText.replace("₹", ""));
+        card.style.display = price <= 300 ? "block" : "none";
+      });
+    }
+
+    function openModal(testName) {
+      document.getElementById("testName").value = testName;
+      document.getElementById("bookingModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+      const form = event.target;
+      const booking = {
+        testName: form.testName.value,
+        name: form.name.value,
+        phone: form.phone.value,
+        date: form.date.value
+      };
+      bookings.push(booking);
+      renderBookings();
+      closeModal();
+      form.reset();
+      alert("Booking submitted successfully!");
+    }
+
+    function renderBookings() {
+      const list = document.getElementById("bookingList");
+      list.innerHTML = "";
+      bookings.forEach((b, index) => {
+        const div = document.createElement("div");
+        div.className = "booking-entry";
+        div.innerHTML = `
+          <strong>${index + 1}. ${b.testName}</strong><br>
+          Name: ${b.name}<br>
+          Phone: ${b.phone}<br>
+          Date: ${b.date}
+          payment: &
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function logout() {
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
